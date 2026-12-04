@@ -6,6 +6,14 @@ filetype plugin on
 set backupdir=~/.vim/backup// " set a specific dir for backups to keep them out of the working dir
 set directory=~/.vim/swap// " set a specific dir for swap files to keep them out of the working dir
 
+" Reload files changed outside Vim
+set autoread
+set updatetime=200
+augroup external_file_changes
+	autocmd!
+	autocmd FocusGained,BufEnter,CursorHold * checktime
+augroup END
+
 " Shortcut keys
 " Easier Split Navigation
 nnoremap <C-j> <C-W><C-J>
